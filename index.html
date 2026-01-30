@@ -12,6 +12,11 @@
         <div class="container">
             <div class="header-content">
                 <div class="logo">あいのりAI</div>
+                <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
                 <nav class="nav">
                     <a href="#tools" class="nav-link">AI・DXツール一覧</a>
                     <a href="#contact" class="nav-button">AI・DX無料相談</a>
@@ -321,14 +326,32 @@
         <div class="container">
             <h2 class="cta-title">まずは無料相談から始めませんか？</h2>
             <p class="cta-subtitle">あなたの会社の課題をお聞かせください。最適なDX化プランをご提案いたします。</p>
-            <a href="#" class="btn btn-cta">プロに無料相談してみる</a>
+            <a href="#contact" class="btn btn-cta">プロに無料相談してみる</a>
         </div>
     </section>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 あいのりAI. All rights reserved.</p>
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> あいのりAI. All rights reserved.</p>
         </div>
     </footer>
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('.nav');
+
+        navToggle.addEventListener('click', function () {
+            const isOpen = nav.classList.toggle('nav-open');
+            navToggle.classList.toggle('active', isOpen);
+            navToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        nav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                nav.classList.remove('nav-open');
+                navToggle.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
 </body>
 </html>
